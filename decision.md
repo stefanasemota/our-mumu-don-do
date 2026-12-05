@@ -4,6 +4,17 @@ This reverse-chronological ledger documents the major architectural decisions, c
 
 ---
 
+## [05.12.2026] ADR-009: Upgrade `@stefan/sabi-auth` to `v1.6.3` & Remove Non-npm `vibe-coding-guardrail` Dev Dependency
+
+- **Origin**: Cross-Project Security Rollout (`stefanasemota/sabi-auth-lib#8`, `stefanasemota/our-mumu-don-do#4`).
+- **Context**: `@stefan/sabi-auth` was pinned to legacy `1.0.2` (`59372366`), and `devDependencies["vibe-coding-guardrail"]` pointed to `github:stefanasemota/vibe-coding-guardrail`, which is an Antigravity plugin without a root `package.json` and caused `npm install` to fail with `ENOENT`.
+- **Decision**:
+  1. Remove `"vibe-coding-guardrail"` from `package.json` `devDependencies` (reversing ADR-007 item 3 so `npm install` succeeds cleanly).
+  2. Pin `"@stefan/sabi-auth"` to `"github:stefanasemota/sabi-auth-lib#v1.6.3"` (`911dc8d`) in `package.json` and `package-lock.json` to pull in the OAuth cookie & PII log hardening from `sabi-auth-lib#8` while preserving existing `@stefan/sabi-auth` imports.
+- **Impact**: `package.json`, `package-lock.json`, and `decision.md`.
+
+---
+
 ## [01.11.2026] ADR-008: Shift-Left Repository Layer (`src/repositories/`) & Unit/E2E Test Separation
 
 - **Origin**: Human Request (`aos-audit-project` Pillar D Optimizations).
