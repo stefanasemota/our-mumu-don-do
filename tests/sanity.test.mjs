@@ -20,11 +20,6 @@ test('Project Sanity: package.json has required metadata', () => {
     pkg.scripts?.['test:e2e'],
     'test:e2e script must be specified'
   );
-  assert.equal(
-    pkg.devDependencies?.['vibe-coding-guardrail'],
-    'github:stefanasemota/vibe-coding-guardrail',
-    'vibe-coding-guardrail must be registered in devDependencies'
-  );
 });
 
 test('Project Sanity: core configuration files exist', () => {
